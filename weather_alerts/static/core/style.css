@@ -1,0 +1,265 @@
+/* 🌐 Global Styles */
+body {
+  font-family: 'Segoe UI', sans-serif;
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+h1, h3 {
+  font-weight: 600;
+}
+
+/* 🌐 Navbar */
+.navbar {
+  background-color: #ffffff;
+}
+
+.navbar-brand,
+.nav-link {
+  font-weight: 500;
+  color: #212529 !important;
+  transition: color 0.2s ease;
+}
+
+.nav-link:hover {
+  color: #0d6efd !important;
+}
+
+/* 🌗 Dark Mode Base */
+body.bg-dark {
+  background-color: #121212 !important;
+  color: #f1f1f1;
+}
+
+/* 🌗 Dark Mode Navbar */
+body.bg-dark .navbar {
+  background-color: #1f1f1f !important;
+}
+
+body.bg-dark .navbar-brand,
+body.bg-dark .navbar a,
+body.bg-dark .navbar,
+body.bg-dark .nav-link {
+  color: #ffffff !important;
+}
+
+body.bg-dark .nav-link:hover {
+  color: #0d6efd !important;
+}
+
+/* 📦 General Cards */
+.card {
+  border-radius: 12px;
+  background-color: #ffffff;
+  transition: box-shadow 0.3s ease;
+}
+
+.card:hover {
+  box-shadow: 0 0 20px rgba(0, 0, 0, 0.1);
+}
+
+.card-body img {
+  width: 100px;
+}
+
+/* 🌗 Dark Mode Cards */
+body.bg-dark .card {
+  background-color: #2c2c2c;
+  color: #f1f1f1;
+}
+
+/* 🔍 Form Styling */
+form input[type="text"] {
+  border-radius: 8px;
+  padding: 10px;
+  font-size: 16px;
+}
+
+form button {
+  border-radius: 8px;
+  font-weight: 500;
+}
+
+/* 📱 Responsive Tweaks */
+@media (max-width: 768px) {
+  h1 {
+    font-size: 1.8rem;
+  }
+
+  .card-body img {
+    width: 80px;
+  }
+
+  .btn {
+    font-size: 14px;
+  }
+}
+
+/* ================================================= */
+/* 🌤️ FORECAST SECTION (SIDE-BY-SIDE SMALL CARDS) */
+/* ================================================= */
+
+.forecast-container {
+  display: flex;
+  flex-direction: row;
+  gap: 16px;
+  padding: 20px 10px;
+  overflow-x: auto;
+}
+
+.forecast-container::-webkit-scrollbar {
+  height: 6px;
+}
+
+.forecast-container::-webkit-scrollbar-thumb {
+  background: #999;
+  border-radius: 10px;
+}
+
+/* 📅 Forecast Cards */
+.forecast-card {
+  min-width: 160px;
+  max-width: 160px;
+  border-radius: 14px;
+  background-color: #f8f9fa;
+  color: #212529;
+  padding: 15px 10px;
+  text-align: center;
+  box-shadow: 0 6px 16px rgba(0,0,0,0.12);
+  transition: transform 0.25s ease, background-color 0.3s;
+  flex-shrink: 0;
+}
+
+.forecast-card:hover {
+  transform: translateY(-6px);
+}
+
+.forecast-card img {
+  width: 60px;
+  margin-bottom: 8px;
+}
+
+.forecast-card h4 {
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.forecast-card .condition {
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.forecast-card .temp {
+  font-size: 18px;
+  font-weight: 600;
+}
+
+.forecast-card .humidity {
+  font-size: 14px;
+  opacity: 0.85;
+}
+
+/* 🌗 Dark Mode – Forecast Cards */
+body.bg-dark .forecast-card {
+  background-color: #2a2a2a;
+  color: #f1f1f1;
+}
+
+body.bg-dark .forecast-card p,
+body.bg-dark .forecast-card h4 {
+  color: #f1f1f1;
+}
+
+/* ================================================= */
+/* 📣 Alert Cards */
+/* ================================================= */
+
+.alert-card {
+  border-left: 6px solid #dc3545;
+  border-radius: 12px;
+  background-color: #fff3f3;
+  transition: transform 0.2s;
+}
+
+.alert-card:hover {
+  transform: scale(1.02);
+}
+
+.alert-card .card-body {
+  padding: 20px;
+}
+
+.alert-card h5 {
+  font-weight: 600;
+  color: #dc3545;
+}
+
+/* 🌗 Dark Mode Alerts */
+body.bg-dark .alert-card {
+  background-color: #3a1f1f;
+  color: #f1f1f1;
+}
+
+/* ================================================= */
+/* 📊 Dashboard Stats */
+/* ================================================= */
+
+.stat-card {
+  border-radius: 12px;
+  background-color: #f0f8ff;
+  box-shadow: 0 0 10px rgba(0,0,0,0.05);
+  transition: transform 0.2s;
+}
+
+.stat-card:hover {
+  transform: scale(1.03);
+}
+
+body.bg-dark .stat-card {
+  background-color: #1e293b;
+  color: #f1f1f1;
+}
+
+.table th,
+.table td {
+  vertical-align: middle;
+}
+
+/* ================================================= */
+/* ℹ️ About Page */
+/* ================================================= */
+
+.about-container {
+  max-width: 800px;
+  margin: 0 auto;
+  padding: 40px 20px;
+}
+
+.about-container .lead {
+  font-size: 1.2rem;
+  color: #555;
+}
+
+body.bg-dark .about-container .lead {
+  color: #ddd;
+}
+
+.about-container ul.list-group li {
+  background-color: #f8f9fa;
+  border: none;
+  font-size: 1rem;
+  padding: 10px 15px;
+}
+
+body.bg-dark .about-container ul.list-group li {
+  background-color: #2a2a2a;
+  color: #f1f1f1;
+}
+
+.about-container a {
+  color: #0d6efd;
+  text-decoration: none;
+}
+
+.about-container a:hover {
+  text-decoration: underline;
+}

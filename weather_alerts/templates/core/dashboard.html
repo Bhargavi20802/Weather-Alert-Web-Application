@@ -1,0 +1,72 @@
+{% extends 'core/base.html' %}
+{% block title %}Dashboard{% endblock %}
+
+{% block content %}
+<div class="text-center">
+  <h1 class="mb-4">📊 Weather Dashboard</h1>
+
+  <!-- 🔢 Summary Stats -->
+  <div class="row mb-4">
+    <div class="col-md-3">
+      <div class="card stat-card">
+        <div class="card-body">
+          <h5>Total Logs</h5>
+          <p class="fs-4">{{ logs|length }}</p>
+        </div>
+      </div>
+    </div>
+    <div class="col-md-3">
+      <div class="card stat-card">
+        <div class="card-body">
+          <h5>Alerts Sent</h5>
+          <p class="fs-4">{{ alert_logs|length }}</p>
+        </div>
+      </div>
+    </div>
+    <div class="col-md-3">
+      <div class="card stat-card">
+        <div class="card-body">
+          <h5>Unique Cities</h5>
+          <p class="fs-4">{{ unique_cities_count }}</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 📈 Temperature Trend Chart -->
+  <canvas id="dashboardChart" width="100%" height="300"></canvas>
+
+  <!-- 📋 Recent Logs Table -->
+  <div class="table-responsive mt-5">
+    <table class="table table-bordered table-hover">
+      <thead class="table-light">
+        <tr>
+          <th>City</th>
+          <th>Temp (°C)</th>
+          <th>Condition</th>
+          <th>Humidity</th>
+          <th>Alert</th>
+          <th>Time</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for log in logs %}
+        <tr>
+          <td>{{ log.city }}</td>
+          <td>{{ log.temperature }}</td>
+          <td>{{ log.condition }}</td>
+          <td>{{ log.humidity }}%</td>
+          <td>{% if log.alert_sent %}⚠️{% else %}✅{% endif %}</td>
+          <td>{{ log.timestamp|date:"M d, H:i" }}</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+
+  <!-- 📦 Embed JSON for Chart -->
+  <script id="log_data" type="application/json">
+    {{ log_data|json_script:"log_data" }}
+  </script>
+</div>
+{% endblock %}

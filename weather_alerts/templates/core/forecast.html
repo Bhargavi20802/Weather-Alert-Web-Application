@@ -1,0 +1,68 @@
+{% extends 'core/base.html' %}
+{% block title %}7-Day Forecast{% endblock %}
+
+{% block content %}
+<div class="text-center">
+  <h1 class="mb-4">📅 7-Day Forecast for {{ city }}</h1>
+
+  <!-- 🔍 City Search -->
+  <form method="GET" action="{% url 'forecast' %}" class="row justify-content-center mb-4">
+    <div class="col-md-6">
+      <input type="text" name="city" placeholder="Enter city name" class="form-control" required>
+    </div>
+    <div class="col-md-2">
+      <button type="submit" class="btn btn-primary w-100">Get Forecast</button>
+    </div>
+  </form>
+
+  <!-- 📊 Forecast Cards -->
+  <div class="row justify-content-center">
+    {% for day in forecast %}
+    <div class="col-md-3 mb-4">
+      <div class="card forecast-card shadow-sm">
+        <div class="card-body">
+          <h5>{{ forloop.counter0|add:1 }} Day</h5>
+          <img src="https://openweathermap.org/img/wn/{{ day.weather.0.icon }}@2x.png" alt="icon" class="img-fluid">
+          <p><strong>{{ day.weather.0.main }}</strong></p>
+          <p>🌡️ Max: {{ day.temp.max }}°C</p>
+          <p>🌡️ Min: {{ day.temp.min }}°C</p>
+          <p>🌥️ Condition: {{ day.weather.0.main }}</p>
+          <p>💧 Humidity: {{ day.humidity }}%</p>
+        </div>
+      </div>
+    </div>
+    {% endfor %}
+  </div>
+  <h2 class="mt-5">🕒 Hourly Forecast</h2>
+<div class="forecast-container">
+  {% for hour in hourly %}
+<div class="forecast-card">
+    <h4>{{ forloop.counter }} hr</h4>
+
+    <img 
+      src="https://openweathermap.org/img/wn/{{ hour.weather.0.icon }}@2x.png"
+      alt="{{ hour.weather.0.main }}"
+    >
+
+    <p class="condition">{{ hour.weather.0.main }}</p>
+
+    <p class="temp">🌡 {{ hour.main.temp|floatformat:1 }} °C  </p>
+   <p class="humidity"> 💧 {{ hour.main.humidity }} % </p>
+</div>
+{% endfor %}
+
+</div>
+
+<script id="forecast-data" type="application/json">
+  {{ forecast|safe|json_script:"forecast-data" }}
+</script>
+  <!-- 📈 Temperature Chart -->
+  <canvas id="tempChart" width="100%" height="300"></canvas>
+
+  <!-- 📈 Hourly Temperature Chart -->
+<script id="hourly-data" type="application/json">
+  {{ hourly|safe|json_script:"hourly-data" }}
+</script>
+<canvas id="hourlyChart" width="100%" height="300"></canvas>
+</div>
+{% endblock %}

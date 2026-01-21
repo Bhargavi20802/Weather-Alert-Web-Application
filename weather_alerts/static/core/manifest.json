@@ -1,0 +1,40 @@
+{
+  "name": "Indian Weather App",
+  "short_name": "WeatherApp",
+  "description": "Real-time weather, forecasts, and alerts for cities across India.",
+  "start_url": "/?source=pwa",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#007bff",
+  "orientation": "portrait",
+  "lang": "en-IN",
+  "icons": [
+    {
+      "src": "/static/icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "/static/icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ],
+  "screenshots": [
+    {
+      "src": "/static/screenshots/home.png",
+      "sizes": "540x960",
+      "type": "image/png",
+      "label": "Home screen"
+    },
+    {
+      "src": "/static/screenshots/forecast.png",
+      "sizes": "540x960",
+      "type": "image/png",
+      "label": "Forecast view"
+    }
+  ],
+  "categories": ["weather", "utilities", "travel"],
+  "scope": "/",
+  "id": "/manifest.json"
+}

@@ -1,0 +1,23 @@
+{% extends 'core/base.html' %}
+{% block title %}Weather Alerts{% endblock %}
+
+{% block content %}
+<div class="text-center">
+ <h2>🚨 Recent Weather Alerts</h2>
+
+{% if alerts %}
+  {% for alert in alerts %}
+  <div class="card alert-card mb-3">
+    <div class="card-body">
+      <h5>{{ alert.alert_type }}</h5>
+      <p>{{ alert.message }}</p>
+      <small class="text-muted">{{ alert.created_at }}</small>
+    </div>
+  </div>
+  {% endfor %}
+{% else %}
+  <p class="text-success">✅ No alerts triggered recently.</p>
+{% endif %}
+
+</div>
+{% endblock %}
